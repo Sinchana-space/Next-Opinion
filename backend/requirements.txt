@@ -1,0 +1,14 @@
+flask>=3.0
+flask-cors>=4.0
+flask-sqlalchemy>=3.1
+python-dotenv>=1.0
+psycopg2-binary>=2.9
+PyJWT>=2.8
+fpdf2>=2.7
+pandas>=2.0
+pymupdf>=1.24
+pillow>=10.0
+pytesseract>=0.3.10
+google-genai>=1.0
+agora-token-builder>=1.0.0
+pytest>=8.0
