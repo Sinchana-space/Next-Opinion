@@ -1,0 +1,42 @@
+# Render Blueprint: backend API + free PostgreSQL database.
+# Deploy: https://dashboard.render.com/blueprint/new  (pick this repo)
+databases:
+  - name: nextopinion-db
+    plan: free
+    databaseName: nextopinion
+    user: nextopinion
+
+services:
+  - type: web
+    name: nextopinion-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: python create_tables.py && python import_doctors.py && gunicorn "app:create_app()" --bind 0.0.0.0:$PORT --workers 2 --timeout 180
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: DATABASE_URL
+        fromDatabase:
+          name: nextopinion-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: GEMINI_MODEL
+        value: gemini-3.8-flash
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: AGORA_APP_ID
+        sync: false
+      - key: AGORA_APP_CERTIFICATE
+        sync: false
+      - key: DOCTOR_DEFAULT_PASSWORD
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: MAIL_USERNAME
+        sync: false
+      - key: MAIL_PASSWORD
+        sync: false

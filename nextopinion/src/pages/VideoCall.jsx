@@ -105,17 +105,17 @@ export default function VideoCall({ channelName }) {
   };
 
   return (
-    <div className="relative h-screen w-screen bg-gray-900 flex items-center justify-center overflow-hidden">
-      <div className="relative w-[90%] h-[80%] bg-black rounded-2xl shadow-2xl shadow-purple-500/20 overflow-hidden">
+    <div className="relative h-screen w-screen glass-inner flex items-center justify-center overflow-hidden">
+      <div className="relative w-[90%] h-[80%] bg-black rounded-3xl shadow-2xl shadow-purple-500/20 overflow-hidden">
         <div ref={remoteRef} className="absolute inset-0" />
         {!remoteJoined && (
           <p className="absolute inset-0 flex items-center justify-center text-xl font-medium text-gray-400 p-6 text-center">{status}</p>
         )}
       </div>
 
-      <div ref={localRef} className="absolute bottom-28 right-10 w-48 h-36 bg-black rounded-xl shadow-2xl overflow-hidden border-2 border-purple-500/50" />
+      <div ref={localRef} className="absolute bottom-28 right-10 w-48 h-36 bg-black rounded-2xl shadow-2xl overflow-hidden border-2 border-purple-500/50" />
 
-      <div className="absolute bottom-6 flex space-x-6 bg-gray-800/70 backdrop-blur-md px-8 py-4 rounded-full shadow-2xl border border-gray-700">
+      <div className="absolute bottom-6 flex space-x-6 glass backdrop-blur-md px-8 py-4 rounded-full shadow-2xl border border-white/10">
         <button onClick={toggleMic} title={micOn ? "Mute" : "Unmute"} className={`p-4 rounded-full text-white ${micOn ? "bg-blue-600" : "bg-red-600"}`}>
           {micOn ? "🎤" : "🔇"}
         </button>

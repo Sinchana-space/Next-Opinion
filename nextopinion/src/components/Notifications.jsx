@@ -28,19 +28,19 @@ export default function Notifications() {
 
   return (
     <div className="relative">
-      <button onClick={toggle} className="relative px-3 py-2 rounded-full bg-gray-800 border border-gray-700 hover:bg-gray-700" aria-label="Notifications">
+      <button onClick={toggle} className="relative px-3 py-2 rounded-full glass border border-white/10 hover:bg-white/10" aria-label="Notifications">
         🔔
         {unread > 0 && (
           <span className="absolute -top-1 -right-1 bg-red-600 text-white text-xs rounded-full px-1.5">{unread}</span>
         )}
       </button>
       {open && (
-        <div className="absolute right-0 mt-2 w-80 max-h-96 overflow-y-auto bg-gray-800 border border-gray-700 rounded-xl shadow-2xl z-40 text-left">
+        <div className="absolute right-0 mt-2 w-80 max-h-96 overflow-y-auto glass border border-white/10 rounded-2xl shadow-2xl z-40 text-left">
           {items.length === 0 ? (
             <p className="p-4 text-sm text-gray-400">No notifications yet.</p>
           ) : (
             items.map((n) => (
-              <div key={n.id} className="p-3 border-b border-gray-700 text-sm">
+              <div key={n.id} className="p-3 border-b border-white/10 text-sm">
                 <p className="text-gray-200">{n.message}</p>
                 <p className="text-xs text-gray-500 mt-1">{n.created_at ? new Date(n.created_at + "Z").toLocaleString() : ""}</p>
               </div>

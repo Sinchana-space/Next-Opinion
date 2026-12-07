@@ -61,16 +61,16 @@ export default function DoctorDetails() {
     }
   };
 
-  if (loading) return <p className="text-center pt-10 text-white bg-gray-900 min-h-screen">Loading…</p>;
-  if (!doctor) return <p className="text-center text-red-400 pt-10 bg-gray-900 min-h-screen">{error || "Doctor not found."}</p>;
+  if (loading) return <p className="text-center pt-10 text-white glass-inner min-h-screen">Loading…</p>;
+  if (!doctor) return <p className="text-center text-red-400 pt-10 glass-inner min-h-screen">{error || "Doctor not found."}</p>;
 
   return (
-    <div className="min-h-screen bg-gray-900 flex justify-center items-start p-6 md:p-10 text-white">
-      <div className="bg-gray-800 shadow-2xl rounded-xl p-8 max-w-4xl w-full space-y-8 border border-purple-500/30">
+    <div className="min-h-screen app-bg flex justify-center items-start p-6 md:p-10 text-white">
+      <div className="glass shadow-2xl rounded-2xl p-8 max-w-4xl w-full space-y-8 border border-purple-500/30">
         <button onClick={() => navigate(-1)} className="text-sm text-gray-400 hover:text-white">← Back</button>
 
-        <div className="text-center border-b border-gray-700 pb-6 space-y-2">
-          <h2 className="text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400">{doctor.name}</h2>
+        <div className="text-center border-b border-white/10 pb-6 space-y-2">
+          <h2 className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400">{doctor.name}</h2>
           <p className="text-blue-400 text-lg">{doctor.speciality}</p>
           <p className="text-gray-300">{doctor.experience || "?"} years experience · ⭐ {doctor.rating || "N/A"} · {doctor.location}</p>
         </div>
@@ -79,15 +79,15 @@ export default function DoctorDetails() {
         {error && <p className="text-center text-red-400">{error}</p>}
 
         {slots.length === 0 ? (
-          <p className="text-center text-gray-400 p-4 bg-gray-700/50 rounded-lg">No upcoming slots. Please check back later or choose another doctor.</p>
+          <p className="text-center text-gray-400 p-4 glass-inner rounded-xl">No upcoming slots. Please check back later or choose another doctor.</p>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {slots.map((slot) => (
               <button
                 key={slot.id}
                 onClick={() => setSelected(slot)}
-                className={`p-3 rounded-xl font-semibold transition-all border ${
-                  selected?.id === slot.id ? "bg-purple-600 border-purple-400" : "bg-gray-900 border-gray-600 hover:border-purple-400"
+                className={`p-3 rounded-2xl font-semibold transition-all border ${
+                  selected?.id === slot.id ? "bg-purple-600 border-purple-400" : "glass-inner border-white/20 hover:border-purple-400"
                 }`}
               >
                 {formatSlot(slot.date, slot.start, slot.end)}
@@ -97,7 +97,7 @@ export default function DoctorDetails() {
         )}
 
         {selected && (
-          <div className="bg-gray-900 p-5 rounded-xl border border-gray-700 space-y-4">
+          <div className="glass-inner p-5 rounded-2xl border border-white/10 space-y-4">
             <p>
               Booking <b>{formatSlot(selected.date, selected.start, selected.end)}</b> with <b>{doctor.name}</b>
             </p>
@@ -107,7 +107,7 @@ export default function DoctorDetails() {
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
                 placeholder="e.g. Second opinion on lipid report"
-                className="mt-1 w-full bg-gray-800 border border-gray-700 p-2 rounded-lg"
+                className="mt-1 w-full glass border border-white/10 p-2 rounded-xl"
               />
             </label>
             {last?.report_id ? (
@@ -126,7 +126,7 @@ export default function DoctorDetails() {
               >
                 {booking ? "Booking…" : "Confirm booking"}
               </button>
-              <button onClick={() => setSelected(null)} className="px-4 py-2 rounded-full border border-gray-600">Cancel</button>
+              <button onClick={() => setSelected(null)} className="px-4 py-2 rounded-full border border-white/20">Cancel</button>
             </div>
           </div>
         )}

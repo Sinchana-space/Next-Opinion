@@ -16,6 +16,7 @@ DEFAULT_PASSWORD = os.getenv("DOCTOR_DEFAULT_PASSWORD", "")
 if len(DEFAULT_PASSWORD) < 8:
     sys.exit("Set DOCTOR_DEFAULT_PASSWORD (8+ characters) in backend/.env or the environment first.")
 app = create_app()
+DEFAULT_HASH = generate_password_hash(DEFAULT_PASSWORD)  # hashed once: hashing 770+ times is slow
 
 def normalize_col(name: str) -> str:
     # lowercase, remove punctuation, spaces -> underscore
@@ -25,6 +26,9 @@ def normalize_col(name: str) -> str:
     return name
 
 with app.app_context():
+    if Doctor.query.count() > 0 and "--force" not in sys.argv:
+        print(f"{Doctor.query.count()} doctors already in the database; skipping import (use --force to re-check).")
+        sys.exit(0)
     df = pd.read_csv(CSV_PATH)
     # normalize column names
     df.columns = [normalize_col(c) for c in df.columns]
@@ -104,7 +108,7 @@ with app.app_context():
 
         try:
             # Create both user and doctor then commit together (atomic-ish)
-            hashed_password = generate_password_hash(DEFAULT_PASSWORD, method="pbkdf2:sha256")
+            hashed_password = DEFAULT_HASH
 
             user = User(
                 name=name,

@@ -39,9 +39,9 @@ export default function ThankYouPage() {
       <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl animate-pulse delay-500"></div>
 
       {/* Content Card (Z-index 10) */}
-      <div className="relative z-10 bg-gray-900/80 backdrop-blur-md p-10 md:p-12 rounded-2xl shadow-2xl w-full max-w-lg border border-gray-700/50 text-center space-y-6">
+      <div className="relative z-10 glass-strong backdrop-blur-md p-10 md:p-12 rounded-3xl shadow-2xl w-full max-w-lg border border-white/10 text-center space-y-6">
 
-        <h1 className="text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400">
+        <h1 className="text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400">
           Thank You, {userName}!
         </h1>
 

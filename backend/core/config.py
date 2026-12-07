@@ -6,6 +6,8 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 load_dotenv(os.path.join(BASE_DIR, ".env"))
 
 DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///" + os.path.join(BASE_DIR, "nextopinion.db"))
+if DATABASE_URL.startswith("postgres://"):  # Render/Heroku style URL -> SQLAlchemy dialect name
+    DATABASE_URL = "postgresql://" + DATABASE_URL[len("postgres://"):]
 SECRET_KEY = os.getenv("SECRET_KEY") or "dev-only-insecure-key"
 if SECRET_KEY == "dev-only-insecure-key":
     print("WARNING: SECRET_KEY is not set. Set it in backend/.env before deploying.")
@@ -20,7 +22,9 @@ MAIL_PASSWORD = os.getenv("MAIL_PASSWORD")
 AGORA_APP_ID = os.getenv("AGORA_APP_ID", "")
 AGORA_APP_CERTIFICATE = os.getenv("AGORA_APP_CERTIFICATE") or os.getenv("AGORA_CERTIFICATE", "")
 
-FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:5173").rstrip("/")
+# One or more comma-separated origins; the first is used in email links.
+FRONTEND_ORIGINS = [o.strip().rstrip("/") for o in os.getenv("FRONTEND_URL", "http://localhost:5173").split(",") if o.strip()]
+FRONTEND_URL = FRONTEND_ORIGINS[0]
 
 UPLOAD_DIR = os.getenv("UPLOAD_DIR", os.path.join(BASE_DIR, "uploads"))
 REPORTS_DIR = os.getenv("REPORTS_DIR", os.path.join(BASE_DIR, "generated_reports"))

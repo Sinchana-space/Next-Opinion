@@ -1,4 +1,5 @@
 import React from "react";
+import Logo from "../components/Logo";
 import { Link } from "react-router-dom";
 import { InteractiveNebulaShader } from "../ui/InteractiveNebulaShader";
 
@@ -13,7 +14,7 @@ export default function LandingPage() {
 
       {/* Navbar (Z-index 20) */}
       <nav className="relative z-20 flex justify-between items-center px-8 py-6 max-w-7xl mx-auto">
-        <div className="text-2xl font-extrabold text-white tracking-wide">NextOpinion</div>
+        <Logo size={40} />
 
         <div className="hidden md:flex space-x-8 text-gray-300 font-medium">
           <Link to="/" className="hover:text-blue-400 transition">Home</Link>
@@ -44,7 +45,7 @@ export default function LandingPage() {
             👋 Welcome to NextOpinion
           </div>
 
-          <h1 className="text-5xl md:text-6xl font-extrabold text-white leading-tight">
+          <h1 className="text-5xl md:text-6xl font-bold text-white leading-tight">
             Your Health,<br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400">
               Our Priority.
@@ -85,7 +86,7 @@ export default function LandingPage() {
 
         {/* RIGHT SIDE - How it works card */}
         <div className="md:w-1/2 flex justify-center md:justify-end">
-          <div className="w-full max-w-md rounded-3xl bg-gray-900/70 backdrop-blur-md border border-white/10 p-8 shadow-2xl shadow-blue-500/20 space-y-5">
+          <div className="w-full max-w-md rounded-[2rem] glass-strong backdrop-blur-md border border-white/10 p-8 shadow-2xl shadow-blue-500/20 space-y-5">
             {[
               ["1", "Upload your report", "Lab results, scans or prescriptions as PDF or image."],
               ["2", "Understand it", "AI highlights abnormal values, possible conditions and urgency."],
@@ -110,7 +111,7 @@ export default function LandingPage() {
           ["Specialist matching", "Doctors are recommended by the specialty your report needs, then by experience and rating."],
           ["Video consultation & PDF report", "Meet the doctor online and receive a written consultation report you can keep and share."],
         ].map(([t, d]) => (
-          <div key={t} className="bg-gray-900/70 backdrop-blur border border-white/10 rounded-2xl p-6">
+          <div key={t} className="glass-strong backdrop-blur border border-white/10 rounded-3xl p-6">
             <h3 className="text-xl font-bold text-white mb-2">{t}</h3>
             <p className="text-gray-400">{d}</p>
           </div>

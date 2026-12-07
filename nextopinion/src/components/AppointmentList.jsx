@@ -5,7 +5,7 @@ import API, { downloadFile, errorMessage, formatSlot, getUser } from "../api";
 const STATUS = {
   accepted: "bg-green-600/30 text-green-400 border-green-600",
   rejected: "bg-red-600/30 text-red-400 border-red-600",
-  cancelled: "bg-gray-600/30 text-gray-300 border-gray-500",
+  cancelled: "bg-white/10 text-gray-300 border-white/20",
   completed: "bg-purple-600/30 text-purple-400 border-purple-600",
 };
 const LABEL = { accepted: "confirmed", rejected: "declined by doctor" };
@@ -68,7 +68,7 @@ export default function AppointmentList({ justBooked }) {
   const btn = "px-3 py-1 rounded-full text-xs shadow-md";
 
   return (
-    <div className="bg-gray-800 p-8 rounded-xl shadow-2xl mb-8 border border-blue-500/30 text-white w-full overflow-x-auto">
+    <div className="glass p-8 rounded-2xl shadow-2xl mb-8 border border-blue-500/30 text-white w-full overflow-x-auto">
       <h2 className="text-3xl font-bold mb-6 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400">
         Your Appointments
       </h2>
@@ -77,7 +77,7 @@ export default function AppointmentList({ justBooked }) {
       {loading ? (
         <p className="text-gray-400">Loading…</p>
       ) : !appointments.length ? (
-        <p className="text-gray-400 text-lg italic p-4 bg-gray-900 rounded-lg">
+        <p className="text-gray-400 text-lg italic p-4 glass-inner rounded-xl">
           You have no appointments yet. Upload a report or find a specialist to book one.
         </p>
       ) : (
@@ -93,7 +93,7 @@ export default function AppointmentList({ justBooked }) {
           </thead>
           <tbody>
             {appointments.map((app) => (
-              <tr key={app.id} className="bg-gray-900">
+              <tr key={app.id} className="glass-inner">
                 <td className="p-4 font-semibold">
                   {app.doctor_name}
                   <div className="text-xs text-gray-400 font-normal">{app.doctor_speciality}</div>
@@ -118,7 +118,7 @@ export default function AppointmentList({ justBooked }) {
                         >
                           Join call
                         </button>
-                        <button className={`${btn} bg-gray-700`} onClick={() => openReschedule(app)}>Reschedule</button>
+                        <button className={`${btn} bg-white/10`} onClick={() => openReschedule(app)}>Reschedule</button>
                         <button className={`${btn} bg-red-700`} onClick={() => cancel(app)}>Cancel</button>
                       </>
                     )}
@@ -140,21 +140,21 @@ export default function AppointmentList({ justBooked }) {
       )}
 
       {resched && (
-        <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4">
-          <div className="bg-gray-800 rounded-xl p-6 w-full max-w-md border border-gray-700">
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-md flex items-center justify-center z-50 p-4">
+          <div className="glass rounded-2xl p-6 w-full max-w-md border border-white/10">
             <h3 className="text-lg font-bold mb-4">Choose a new time with {resched.appt.doctor_name}</h3>
             {resched.slots.length === 0 ? (
               <p className="text-gray-400">No other free slots right now.</p>
             ) : (
               <div className="grid gap-2 max-h-80 overflow-y-auto">
                 {resched.slots.map((s) => (
-                  <button key={s.id} onClick={() => reschedule(s.id)} className="p-3 rounded-lg bg-gray-900 border border-gray-600 hover:border-purple-400 text-left">
+                  <button key={s.id} onClick={() => reschedule(s.id)} className="p-3 rounded-xl glass-inner border border-white/20 hover:border-purple-400 text-left">
                     {formatSlot(s.date, s.start, s.end)}
                   </button>
                 ))}
               </div>
             )}
-            <button onClick={() => setResched(null)} className="mt-4 w-full py-2 rounded-lg bg-gray-700">Close</button>
+            <button onClick={() => setResched(null)} className="mt-4 w-full py-2 rounded-xl bg-white/10">Close</button>
           </div>
         </div>
       )}

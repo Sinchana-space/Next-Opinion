@@ -64,8 +64,8 @@ export default function FinalReportPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-900 p-6 text-white">
-      <div className="max-w-3xl mx-auto bg-gray-800 rounded-xl p-6 border border-gray-700 shadow-lg">
+    <div className="min-h-screen app-bg p-6 text-white">
+      <div className="max-w-3xl mx-auto glass rounded-2xl p-6 border border-white/10 shadow-lg">
         <button onClick={() => navigate("/doctor")} className="text-sm text-gray-400 hover:text-white">← Dashboard</button>
         <h1 className="text-2xl font-bold mt-2 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400">
           Final Consultation Report
@@ -82,7 +82,7 @@ export default function FinalReportPage() {
               {showAI ? "Hide" : "Show"} the AI pre-analysis of the patient's report
             </button>
             {showAI && (
-              <div className="mt-3 p-4 bg-gray-900 rounded-lg border border-gray-700">
+              <div className="mt-3 p-4 glass-inner rounded-xl border border-white/10">
                 <AnalysisView analysis={appointment.analysis} compact />
               </div>
             )}
@@ -99,8 +99,8 @@ export default function FinalReportPage() {
               >
                 Download PDF
               </button>
-              <button onClick={() => setSaved(false)} className="px-5 py-2 rounded-full bg-gray-700">Edit again</button>
-              <button onClick={() => navigate("/doctor")} className="px-5 py-2 rounded-full bg-gray-700">Back to dashboard</button>
+              <button onClick={() => setSaved(false)} className="px-5 py-2 rounded-full bg-white/10">Edit again</button>
+              <button onClick={() => navigate("/doctor")} className="px-5 py-2 rounded-full bg-white/10">Back to dashboard</button>
             </div>
           </div>
         ) : (
@@ -113,7 +113,7 @@ export default function FinalReportPage() {
                   value={form[name]}
                   onChange={onChange}
                   style={{ minHeight: h }}
-                  className="mt-1 w-full p-3 rounded-lg bg-gray-900 border border-gray-700 text-gray-100"
+                  className="mt-1 w-full p-3 rounded-xl glass-inner border border-white/10 text-gray-100"
                 />
               </label>
             ))}
@@ -125,7 +125,7 @@ export default function FinalReportPage() {
                 onChange={onChange}
                 inputMode="numeric"
                 placeholder="e.g. 14"
-                className="mt-1 w-full p-3 rounded-lg bg-gray-900 border border-gray-700 text-gray-100"
+                className="mt-1 w-full p-3 rounded-xl glass-inner border border-white/10 text-gray-100"
               />
             </label>
             {error && <p className="text-red-400 text-sm">{error}</p>}

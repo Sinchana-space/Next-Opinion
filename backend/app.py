@@ -9,11 +9,12 @@ def create_app(test_config=None):
     app = Flask(__name__)
     app.config["SQLALCHEMY_DATABASE_URI"] = config.DATABASE_URL
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+    app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {"pool_pre_ping": True}
     app.config["MAX_CONTENT_LENGTH"] = config.MAX_UPLOAD_MB * 1024 * 1024
     if test_config:
         app.config.update(test_config)
 
-    CORS(app, resources={r"/api/*": {"origins": [config.FRONTEND_URL]}})
+    CORS(app, resources={r"/api/*": {"origins": config.FRONTEND_ORIGINS}})
     db.init_app(app)
 
     from routes.agora_routes import agora_bp

@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import Logo from "../components/Logo";
 import API, { errorMessage } from "../api";
 import { useNavigate, Link, useLocation } from "react-router-dom";
 import { InteractiveNebulaShader } from "../ui/InteractiveNebulaShader"; // Import the Nebula Shader
@@ -43,10 +44,11 @@ export default function Login() {
       <div className="absolute bottom-0 right-0 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl animate-pulse delay-500 z-1"></div>
 
       {/* Login Card (Z-index 10 or higher to appear above nebula and subtle lights) */}
-      <div className="relative z-20 bg-gray-900/80 backdrop-blur-md p-10 rounded-2xl shadow-2xl w-full max-w-sm border border-gray-700/50">
+      <div className="relative z-20 glass-strong backdrop-blur-md p-10 rounded-3xl shadow-2xl w-full max-w-sm border border-white/10">
 
         {/* Header */}
-        <h2 className="text-3xl font-extrabold mb-8 text-center text-white">
+        <div className="flex justify-center mb-6"><Logo size={44} /></div>
+        <h2 className="text-3xl font-bold mb-8 text-center text-white">
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400">
             Welcome Back
           </span>
@@ -62,7 +64,7 @@ export default function Login() {
             placeholder="Email Address"
             value={form.email}
             onChange={handleChange}
-            className="w-full bg-gray-800 border border-gray-700 text-gray-200 p-3 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all placeholder-gray-400"
+            className="w-full glass border border-white/10 text-gray-200 p-3 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all placeholder-gray-400"
             required
           />
 
@@ -73,7 +75,7 @@ export default function Login() {
             placeholder="Password"
             value={form.password}
             onChange={handleChange}
-            className="w-full bg-gray-800 border border-gray-700 text-gray-200 p-3 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all placeholder-gray-400"
+            className="w-full glass border border-white/10 text-gray-200 p-3 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all placeholder-gray-400"
             required
           />
 

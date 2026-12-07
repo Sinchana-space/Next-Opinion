@@ -12,3 +12,4 @@ pytesseract>=0.3.10
 google-genai>=1.0
 agora-token-builder>=1.0.0
 pytest>=8.0
+gunicorn>=22.0

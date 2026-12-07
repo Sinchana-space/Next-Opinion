@@ -47,7 +47,7 @@ export default function UploadReports() {
   };
 
   const doctorsFor = (c) => (
-    <div className="bg-gray-700/30 p-3 rounded-lg border border-gray-600">
+    <div className="glass-inner p-3 rounded-xl border border-white/20">
       <div className="text-sm font-medium text-blue-300 mb-2">
         Recommended {c.matched_specialty || c.specialty}s
       </div>
@@ -61,7 +61,7 @@ export default function UploadReports() {
           <p className="text-xs text-gray-400">No doctors available for this specialty yet.</p>
         )}
         {(c.recommended_doctors || []).map((doc) => (
-          <div key={doc.id} className="flex items-center justify-between bg-gray-800 p-2 rounded-md">
+          <div key={doc.id} className="flex items-center justify-between glass p-2 rounded-xl">
             <div>
               <div className="font-bold text-sm text-white">{doc.name}</div>
               <div className="text-xs text-gray-400">{doc.speciality} • {doc.location} • ⭐ {doc.rating}</div>
@@ -79,7 +79,7 @@ export default function UploadReports() {
   );
 
   return (
-    <div className="bg-gray-800 p-8 rounded-xl shadow-2xl mb-8 max-w-6xl mx-auto border border-blue-500/30">
+    <div className="glass p-8 rounded-2xl shadow-2xl mb-8 max-w-6xl mx-auto border border-blue-500/30">
       <h2 className="text-3xl font-bold mb-2 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400">
         Upload Medical Report(s)
       </h2>
@@ -95,7 +95,7 @@ export default function UploadReports() {
             multiple
             accept=".pdf,.jpg,.jpeg,.png,.txt"
             onChange={(e) => setFiles(Array.from(e.target.files))}
-            className="flex-1 text-white text-sm bg-gray-700/50 border border-gray-600 rounded-lg p-3
+            className="flex-1 text-white text-sm glass-inner border border-white/20 rounded-xl p-3
                        file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm
                        file:font-semibold file:bg-blue-600 file:text-white hover:file:bg-blue-700"
           />
@@ -111,7 +111,7 @@ export default function UploadReports() {
       </form>
 
       {result?.analysis && (
-        <div className="mt-10 pt-6 border-t border-gray-700">
+        <div className="mt-10 pt-6 border-t border-white/10">
           <h3 className="text-xl font-semibold mb-1 text-blue-300">AI analysis</h3>
           <p className="text-xs text-gray-400 mb-5">Files: {(result.filenames || []).join(", ")}</p>
           <AnalysisView analysis={result.analysis} renderDoctors={doctorsFor} />

@@ -18,7 +18,7 @@ const STATUS = {
 const LIKELIHOOD = {
   high: "bg-red-600/20 text-red-300",
   moderate: "bg-yellow-600/20 text-yellow-300",
-  low: "bg-gray-600/30 text-gray-300",
+  low: "bg-white/10 text-gray-300",
 };
 
 /** Renders a structured AI analysis. `renderDoctors(condition)` lets callers add booking UI. */
@@ -28,7 +28,7 @@ export default function AnalysisView({ analysis, renderDoctors, compact = false 
 
   if (analysis.is_medical_document === false) {
     return (
-      <div className="p-5 rounded-xl border border-yellow-600 bg-yellow-600/10 text-yellow-200">
+      <div className="p-5 rounded-2xl border border-yellow-600 bg-yellow-600/10 text-yellow-200">
         <p className="font-semibold">This doesn't look like a readable medical report.</p>
         <p className="text-sm mt-2">{analysis.limitations}</p>
       </div>
@@ -37,7 +37,7 @@ export default function AnalysisView({ analysis, renderDoctors, compact = false 
 
   return (
     <div className="space-y-6 text-left">
-      <div className={`p-4 rounded-xl border ${u.cls}`}>
+      <div className={`p-4 rounded-2xl border ${u.cls}`}>
         <p className="font-bold uppercase text-xs tracking-wider">AI urgency estimate: {u.label}</p>
         <p className="text-sm mt-1">{u.text}</p>
         {analysis.red_flags?.length > 0 && (
@@ -70,7 +70,7 @@ export default function AnalysisView({ analysis, renderDoctors, compact = false 
             </thead>
             <tbody>
               {analysis.key_findings.map((f, i) => (
-                <tr key={i} className="border-t border-gray-700 align-top">
+                <tr key={i} className="border-t border-white/10 align-top">
                   <td className="py-2 pr-4 text-white">{f.test}</td>
                   <td className="py-2 pr-4">{f.value}</td>
                   <td className="py-2 pr-4 text-gray-400">{f.reference_range || "—"}</td>
@@ -90,7 +90,7 @@ export default function AnalysisView({ analysis, renderDoctors, compact = false 
         {analysis.possible_conditions?.length ? (
           <div className="space-y-4">
             {analysis.possible_conditions.map((c, i) => (
-              <div key={i} className="border border-gray-700 rounded-xl p-4 bg-gray-900/50">
+              <div key={i} className="border border-white/10 rounded-2xl p-4 glass-inner">
                 <div className={`flex ${compact ? "flex-col" : "flex-col lg:flex-row"} gap-4`}>
                   <div className="flex-1 space-y-2">
                     <div className="flex items-center gap-3 flex-wrap">
@@ -125,7 +125,7 @@ export default function AnalysisView({ analysis, renderDoctors, compact = false 
       {analysis.limitations && (
         <p className="text-xs text-gray-400"><b>Limitations:</b> {analysis.limitations}</p>
       )}
-      <p className="text-xs text-gray-400 border-t border-gray-700 pt-3">{analysis.disclaimer}</p>
+      <p className="text-xs text-gray-400 border-t border-white/10 pt-3">{analysis.disclaimer}</p>
     </div>
   );
 }
