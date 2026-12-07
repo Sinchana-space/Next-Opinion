@@ -6,8 +6,10 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 load_dotenv(os.path.join(BASE_DIR, ".env"))
 
 DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///" + os.path.join(BASE_DIR, "nextopinion.db"))
-if DATABASE_URL.startswith("postgres://"):  # Render/Heroku style URL -> SQLAlchemy dialect name
-    DATABASE_URL = "postgresql://" + DATABASE_URL[len("postgres://"):]
+for _prefix in ("postgres://", "postgresql://"):
+    if DATABASE_URL.startswith(_prefix):
+        DATABASE_URL = "postgresql+psycopg2://" + DATABASE_URL[len(_prefix):]
+        break
 SECRET_KEY = os.getenv("SECRET_KEY") or "dev-only-insecure-key"
 if SECRET_KEY == "dev-only-insecure-key":
     print("WARNING: SECRET_KEY is not set. Set it in backend/.env before deploying.")
